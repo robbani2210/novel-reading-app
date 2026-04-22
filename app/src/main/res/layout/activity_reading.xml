@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_reading.xml — Full-screen immersive reading layout.
+    ViewBinding fields:
+      toolbar, ibSettings, viewPager,
+      bottomBar, btnPrevChapter, tvChapterIndicator, btnNextChapter
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/readingRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
+
+    <!-- ── Toolbar ─────────────────────────────────────────── -->
+    <!--
+        Transparent toolbar — background color applied programmatically
+        based on reading theme (light/dark/sepia).
+        Title = current chapter name, updated on ViewPager2 page changes.
+    -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorSurface"
+        android:elevation="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:titleTextColor="?attr/colorOnSurface">
+
+        <!-- Settings icon on the right side of toolbar -->
+        <ImageButton
+            android:id="@+id/ibSettings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="end"
+            android:layout_marginEnd="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/label_settings"
+            android:src="@android:drawable/ic_menu_preferences"
+            android:tint="?attr/colorOnSurface" />
+
+    </androidx.appcompat.widget.Toolbar>
+
+    <!-- ── ViewPager2 (Chapter pages) ─────────────────────── -->
+    <!--
+        Each page = one chapter rendered by ChapterPagerAdapter.
+        Swipe left/right to navigate chapters.
+        Programmatically navigated to target chapter on first load.
+    -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar" />
+
+    <!-- ── Bottom Navigation Bar ──────────────────────────── -->
+    <!--
+        Contains Previous / Chapter Indicator / Next buttons.
+        Background color changes with reading theme.
+    -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="?attr/colorSurface"
+        android:elevation="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Previous chapter button  [string key: btn_prev_chapter] -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPrevChapter"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/btn_prev_chapter"
+            android:textSize="13sp" />
+
+        <!-- Chapter indicator: "3 / 12" -->
+        <TextView
+            android:id="@+id/tvChapterIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="0"
+            android:minWidth="80dp"
+            android:gravity="center"
+            android:text="1 / 1"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Next chapter button  [string key: btn_next_chapter] -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNextChapter"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/btn_next_chapter"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

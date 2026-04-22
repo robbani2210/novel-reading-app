@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_chapter_page.xml — Single chapter page for ViewPager2 in ReadingActivity.
+    Used by ChapterPagerAdapter (inner class of ReadingActivity).
+
+    Background and text colors are set programmatically in onBindViewHolder()
+    based on the current reading theme (Light / Dark / Sepia).
+
+    ViewHolder fields: scrollViewChapter, tvChapterTitle, tvChapterContent
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scrollViewChapter"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="48dp">
+
+        <!-- Chapter title (e.g., "Chapter 3 — The Dark Forest") -->
+        <TextView
+            android:id="@+id/tvChapterTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:fontFamily="serif"
+            android:textColor="#1B1B2F"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:lineSpacingMultiplier="1.3" />
+
+        <!-- Decorative divider under chapter title -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="3dp"
+            android:layout_marginBottom="24dp"
+            android:background="#C9A84C" />
+
+        <!-- Chapter content in Lora serif font -->
+        <TextView
+            android:id="@+id/tvChapterContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:textColor="#333333"
+            android:textSize="16sp"
+            android:lineSpacingMultiplier="1.7"
+            android:textIsSelectable="true" />
+
+    </LinearLayout>
+
+</ScrollView>

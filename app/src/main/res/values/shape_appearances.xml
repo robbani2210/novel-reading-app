@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    shape_appearances.xml — Custom ShapeAppearance overlays used by layouts.
+    Keeping these in a tiny dedicated file (instead of deferring everything
+    to STEP 10) so item_novel_grid.xml's top-rounded cover can resolve now.
+-->
+<resources>
+
+    <!-- Top-rounded cover for grid cards: matches parent card's 12dp corners
+         on the top, but stays flat on the bottom (the card already clips). -->
+    <style name="ShapeAppearance.NovelApp.Cover.TopRounded" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">12dp</item>
+        <item name="cornerSizeTopRight">12dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+</resources>

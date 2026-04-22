@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    themes.xml (values-night) — DARK theme for NovelApp.
+    Applied automatically when the system is in dark mode OR when
+    AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_YES) is called from
+    ProfileFragment's dark-mode switch.
+
+    Uses the SAME style names as the light theme (Theme.NovelApp,
+    Theme.NovelApp.Auth, Theme.NovelApp.Reading) so no Java changes are needed.
+    Typography and Shape styles inherit from values/themes.xml — only the
+    colour roles are overridden here.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ══ Dark Base Theme ════════════════════════════════════ -->
+    <style name="Theme.NovelApp" parent="Theme.Material3.Dark.NoActionBar">
+
+        <!-- Material 3 colour roles (inverted gold/navy for dark mode) -->
+        <item name="colorPrimary">@color/gold_500</item>
+        <item name="colorOnPrimary">@color/navy_900</item>
+        <item name="colorPrimaryContainer">@color/navy_700</item>
+        <item name="colorOnPrimaryContainer">@color/gold_300</item>
+
+        <item name="colorSecondary">@color/gold_400</item>
+        <item name="colorOnSecondary">@color/navy_900</item>
+        <item name="colorSecondaryContainer">@color/navy_600</item>
+        <item name="colorOnSecondaryContainer">@color/gold_100</item>
+
+        <item name="colorTertiary">@color/gold_300</item>
+
+        <item name="colorSurface">@color/navy_800</item>
+        <item name="colorOnSurface">@color/grey_50</item>
+        <item name="colorSurfaceVariant">@color/navy_700</item>
+        <item name="colorOnSurfaceVariant">@color/grey_400</item>
+
+        <item name="colorOutline">@color/navy_600</item>
+        <item name="colorOutlineVariant">@color/navy_700</item>
+
+        <item name="colorError">@color/error_red_dark</item>
+
+        <!-- Window chrome -->
+        <item name="android:colorBackground">@color/navy_900</item>
+        <item name="android:statusBarColor">@color/navy_900</item>
+        <item name="android:navigationBarColor">@color/navy_800</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+
+        <!-- Typography — inherit the same NovelApp styles defined in values/themes.xml -->
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.NovelApp.DisplayLarge</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.NovelApp.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.NovelApp.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.NovelApp.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.NovelApp.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.NovelApp.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.NovelApp.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.NovelApp.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.NovelApp.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.NovelApp.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.NovelApp.LabelLarge</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.NovelApp.LabelSmall</item>
+
+        <!-- Shape overrides -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.NovelApp.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.NovelApp.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.NovelApp.Large</item>
+
+    </style>
+
+    <!-- ══ Child themes (dark variant) ══════════════════════════ -->
+
+    <style name="Theme.NovelApp.Auth" parent="Theme.NovelApp" />
+
+    <style name="Theme.NovelApp.Reading" parent="Theme.NovelApp">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:statusBarColor">@color/black</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="p">shortEdges</item>
+    </style>
+
+</resources>

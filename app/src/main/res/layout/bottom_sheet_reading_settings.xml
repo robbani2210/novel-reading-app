@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    bottom_sheet_reading_settings.xml — Reading settings BottomSheetDialog.
+    Used by ReadingActivity.showSettingsBottomSheet().
+    ViewHolder fields: rgFontSize (rbSmall, rbMedium, rbLarge),
+                       rgTheme (rbLight, rbDark, rbSepia)
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="?attr/colorSurface">
+
+    <!-- Handle indicator -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="20dp"
+        android:background="?attr/colorOutline"
+        android:alpha="0.5" />
+
+    <!-- Settings title  [string key: label_settings] -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:fontFamily="serif"
+        android:text="@string/label_settings"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <!-- ── Font Size ─────────────────────────────────────── -->
+    <!-- [string key: label_font_size] -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="@string/label_font_size"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08" />
+
+    <RadioGroup
+        android:id="@+id/rgFontSize"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
+        android:orientation="horizontal">
+
+        <!-- [string key: label_small] -->
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/rbSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/label_small"
+            android:textSize="14sp" />
+
+        <!-- [string key: label_medium] -->
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/rbMedium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/label_medium"
+            android:textSize="14sp"
+            android:checked="true" />
+
+        <!-- [string key: label_large] -->
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/rbLarge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/label_large"
+            android:textSize="14sp" />
+
+    </RadioGroup>
+
+    <!-- ── Reading Theme ─────────────────────────────────── -->
+    <!-- [string key: label_theme] -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="@string/label_theme"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08" />
+
+    <RadioGroup
+        android:id="@+id/rgTheme"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:orientation="horizontal">
+
+        <!-- [string key: label_light] -->
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/rbLight"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/label_light"
+            android:textSize="14sp"
+            android:checked="true" />
+
+        <!-- [string key: label_dark] -->
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/rbDark"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/label_dark"
+            android:textSize="14sp" />
+
+        <!-- [string key: label_sepia] -->
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/rbSepia"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/label_sepia"
+            android:textSize="14sp" />
+
+    </RadioGroup>
+
+</LinearLayout>

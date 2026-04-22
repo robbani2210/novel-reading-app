@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    menu_author_novel.xml — PopupMenu shown by the 3-dot (ibMenu) button on
+    each author novel card. Inflated in AuthorNovelAdapter.showPopupMenu().
+    action_toggle_publish title is overwritten at runtime to reflect the
+    novel's current published state (Publish / Unpublish).
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/action_edit"
+        android:icon="@android:drawable/ic_menu_edit"
+        android:title="@string/menu_edit" />
+
+    <item
+        android:id="@+id/action_add_chapter"
+        android:icon="@android:drawable/ic_menu_add"
+        android:title="@string/menu_add_chapter" />
+
+    <item
+        android:id="@+id/action_toggle_publish"
+        android:icon="@android:drawable/ic_menu_upload"
+        android:title="@string/menu_publish" />
+
+    <item
+        android:id="@+id/action_delete"
+        android:icon="@android:drawable/ic_menu_delete"
+        android:title="@string/menu_delete" />
+
+</menu>

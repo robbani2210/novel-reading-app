@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    themes.xml (values) — LIGHT theme for NovelApp.
+    Palette: Deep Navy (navy_800) + Gold (gold_500).
+    Parent:  Theme.Material3.Light.NoActionBar
+
+    Dark counterpart lives in values-night/themes.xml with matching style names
+    so Android auto-switches at runtime.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ══ Base App Theme ═════════════════════════════════════ -->
+    <style name="Theme.NovelApp" parent="Theme.Material3.Light.NoActionBar">
+
+        <!-- Material 3 colour roles -->
+        <item name="colorPrimary">@color/navy_800</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/navy_600</item>
+        <item name="colorOnPrimaryContainer">@color/gold_300</item>
+
+        <item name="colorSecondary">@color/gold_500</item>
+        <item name="colorOnSecondary">@color/navy_900</item>
+        <item name="colorSecondaryContainer">@color/gold_100</item>
+        <item name="colorOnSecondaryContainer">@color/navy_800</item>
+
+        <item name="colorTertiary">@color/gold_400</item>
+
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/grey_900</item>
+        <item name="colorSurfaceVariant">@color/grey_100</item>
+        <item name="colorOnSurfaceVariant">@color/grey_600</item>
+
+        <item name="colorOutline">@color/grey_400</item>
+        <item name="colorOutlineVariant">@color/grey_200</item>
+
+        <item name="colorError">@color/error_red</item>
+
+        <!-- Window chrome -->
+        <item name="android:colorBackground">@color/grey_50</item>
+        <item name="android:statusBarColor">@color/navy_800</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+
+        <!-- Typography — serif for display/headline, sans-serif for body -->
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.NovelApp.DisplayLarge</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.NovelApp.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.NovelApp.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.NovelApp.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.NovelApp.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.NovelApp.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.NovelApp.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.NovelApp.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.NovelApp.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.NovelApp.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.NovelApp.LabelLarge</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.NovelApp.LabelSmall</item>
+
+        <!-- Shape overrides -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.NovelApp.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.NovelApp.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.NovelApp.Large</item>
+
+    </style>
+
+    <!-- ══ Child themes ═══════════════════════════════════════ -->
+
+    <!-- Same chrome as base; kept separate so auth flow can evolve independently. -->
+    <style name="Theme.NovelApp.Auth" parent="Theme.NovelApp" />
+
+    <!-- Reading activity — immersive-lite: no ActionBar, display cutout aware. -->
+    <style name="Theme.NovelApp.Reading" parent="Theme.NovelApp">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:statusBarColor">@color/black</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="p">shortEdges</item>
+    </style>
+
+    <!-- ══ Typography styles ═══════════════════════════════════ -->
+
+    <style name="TextAppearance.NovelApp.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">57sp</item>
+    </style>
+
+    <style name="TextAppearance.NovelApp.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">32sp</item>
+    </style>
+
+    <style name="TextAppearance.NovelApp.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">28sp</item>
+    </style>
+
+    <style name="TextAppearance.NovelApp.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+
+    <style name="TextAppearance.NovelApp.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">22sp</item>
+    </style>
+
+    <style name="TextAppearance.NovelApp.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="TextAppearance.NovelApp.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TextAppearance.NovelApp.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="TextAppearance.NovelApp.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TextAppearance.NovelApp.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="TextAppearance.NovelApp.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TextAppearance.NovelApp.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <!-- ══ Shape overrides ════════════════════════════════════ -->
+
+    <style name="ShapeAppearance.NovelApp.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="ShapeAppearance.NovelApp.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.NovelApp.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerSize">16dp</item>
+    </style>
+
+</resources>

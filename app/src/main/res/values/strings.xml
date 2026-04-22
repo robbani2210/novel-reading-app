@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    strings.xml — Aggregated string resources for ALL screens (STEPS 6-9).
+    Placeholder syntax: %1$s / %1$d / %2$s — safe for localisation.
+-->
+<resources>
+
+    <!-- ══ App level ══════════════════════════════════════════ -->
+    <string name="app_name">NovelApp</string>
+    <string name="tagline">Read stories that move you</string>
+    <string name="version">v1.0.0</string>
+
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_leave">Leave</string>
+    <string name="action_stay">Stay</string>
+
+    <string name="msg_loading">Loading…</string>
+    <string name="msg_error_generic">Something went wrong. Please try again.</string>
+    <string name="msg_success_saved">Saved successfully.</string>
+    <string name="msg_success_deleted">Deleted successfully.</string>
+    <string name="error_delete_failed">Delete failed. Please try again.</string>
+
+    <!-- ══ STEP 6 — Auth screens ═══════════════════════════════ -->
+    <string name="label_welcome_back">Welcome back</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">Log in</string>
+    <string name="tv_no_account">Don\'t have an account? Sign up</string>
+
+    <string name="label_create_account">Create account</string>
+    <string name="label_join_community">Join the community of readers and writers</string>
+    <string name="hint_full_name">Full name</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="label_select_role">I\'m joining as…</string>
+    <string name="label_role_reader">Reader</string>
+    <string name="label_role_author">Author</string>
+    <string name="btn_create_account">Create account</string>
+    <string name="tv_have_account">Already have an account? Log in</string>
+
+    <string name="error_empty_email">Please enter your email</string>
+    <string name="error_invalid_email">Please enter a valid email address</string>
+    <string name="error_empty_password">Please enter a password</string>
+    <string name="error_password_too_short">Password must be at least 6 characters</string>
+    <string name="error_passwords_no_match">Passwords don\'t match</string>
+    <string name="error_empty_name">Please enter your name</string>
+    <string name="error_select_role">Please select a role</string>
+
+    <!-- ══ STEP 7 — Reader UI ══════════════════════════════════ -->
+    <!-- Bottom nav tabs -->
+    <string name="nav_home">Home</string>
+    <string name="nav_browse">Browse</string>
+    <string name="nav_bookmarks">Bookmarks</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_dashboard">Dashboard</string>
+
+    <!-- Home -->
+    <string name="label_featured">Featured</string>
+    <string name="label_all_novels">All novels</string>
+    <string name="empty_no_novels">No novels available yet</string>
+    <string name="empty_no_novels_sub">Check back soon for new stories.</string>
+
+    <!-- Browse -->
+    <string name="label_browse">Browse</string>
+    <string name="hint_search_novels">Search novels…</string>
+    <string name="label_filter_by_genre">Filter by genre</string>
+    <string name="label_all_genres">All</string>
+    <string name="empty_no_results">No results for \"%1$s\"</string>
+
+    <!-- Novel detail -->
+    <string name="label_synopsis">Synopsis</string>
+    <string name="label_read_more">Read more</string>
+    <string name="label_read_less">Read less</string>
+    <string name="label_chapters">Chapters</string>
+    <string name="btn_read_now">Read now</string>
+    <string name="label_views">%1$s views</string>
+    <string name="label_by_author">by %1$s</string>
+    <string name="btn_bookmark_add">Add bookmark</string>
+    <string name="btn_bookmark_remove">Remove bookmark</string>
+
+    <!-- Reading -->
+    <string name="label_reading_settings">Reading settings</string>
+    <string name="label_font_size">Font size</string>
+    <string name="label_font_small">Small</string>
+    <string name="label_font_medium">Medium</string>
+    <string name="label_font_large">Large</string>
+    <string name="label_theme_light">Light</string>
+    <string name="label_theme_dark">Dark</string>
+    <string name="label_theme_sepia">Sepia</string>
+    <string name="label_chapter_indicator">Chapter %1$d of %2$d</string>
+    <string name="label_prev_chapter">Previous</string>
+    <string name="label_next_chapter">Next</string>
+
+    <!-- Bookmarks -->
+    <string name="empty_no_bookmarks">No bookmarks yet</string>
+    <string name="empty_no_bookmarks_sub">Bookmarks you save will appear here.</string>
+    <string name="msg_bookmark_added">Bookmark added</string>
+    <string name="msg_bookmark_removed">Bookmark removed</string>
+    <string name="msg_undo">UNDO</string>
+
+    <!-- ══ STEP 8 — Author UI ═════════════════════════════════ -->
+    <!-- Dashboard -->
+    <string name="title_my_novels">My novels</string>
+    <string name="empty_no_author_novels">You haven\'t uploaded any novels yet</string>
+    <string name="empty_no_author_novels_sub">Tap + to get started.</string>
+    <string name="action_add_novel">Add novel</string>
+    <string name="action_more_options">More options</string>
+
+    <!-- Upload / Edit novel -->
+    <string name="label_cover_image">Cover image</string>
+    <string name="title_upload_novel">New novel</string>
+    <string name="title_edit_novel">Edit novel</string>
+    <string name="btn_select_cover">Select cover</string>
+    <string name="btn_change_cover">Change cover</string>
+    <string name="hint_novel_title">Title</string>
+    <string name="hint_synopsis">Synopsis</string>
+    <string name="hint_genre">Genre</string>
+    <string name="btn_save_novel">Save novel</string>
+    <string name="error_cover_required">Please select a cover image</string>
+    <string name="error_select_cover">Please select a cover image</string>
+    <string name="error_empty_title">Title can\'t be empty</string>
+    <string name="error_empty_synopsis">Synopsis can\'t be empty</string>
+    <string name="error_empty_genre">Please select a genre</string>
+    <string name="error_select_genre">Please select a genre</string>
+    <string name="msg_novel_saved">Novel saved</string>
+    <string name="msg_novel_updated">Novel updated</string>
+
+    <!-- Chapter editor -->
+    <string name="title_new_chapter">New chapter</string>
+    <string name="title_edit_chapter">Edit chapter</string>
+    <string name="hint_chapter_number">No.</string>
+    <string name="hint_chapter_title">Chapter title</string>
+    <string name="hint_chapter_content">Chapter content…</string>
+    <string name="btn_save_chapter">Save chapter</string>
+    <string name="error_empty_chapter_number">Please enter chapter number</string>
+    <string name="error_invalid_chapter_number">Must be a positive number</string>
+    <string name="error_empty_chapter_title">Please enter a chapter title</string>
+    <string name="error_content_too_short">Content must be at least %1$d characters</string>
+    <string name="label_word_count">%1$d words · ~%2$d min read</string>
+    <string name="msg_chapter_saved">Chapter saved</string>
+    <string name="title_unsaved_changes">Unsaved changes</string>
+    <string name="msg_unsaved_changes">You have unsaved changes. Leave anyway?</string>
+    <string name="msg_unsaved_changes_sub">Your changes won\'t be saved.</string>
+
+    <!-- Popup menu -->
+    <string name="menu_edit">Edit</string>
+    <string name="menu_add_chapter">Add chapter</string>
+    <string name="menu_publish">Publish</string>
+    <string name="menu_unpublish">Unpublish</string>
+    <string name="menu_delete">Delete</string>
+    <string name="title_delete_novel">Delete novel</string>
+    <string name="msg_delete_confirm">Delete \"%1$s\"? This will also delete all chapters.</string>
+    <string name="dialog_delete_novel">Delete novel</string>
+    <string name="dialog_delete_novel_msg">This will also delete all chapters. This action can\'t be undone.</string>
+
+    <!-- Publish state -->
+    <string name="msg_published">Novel published</string>
+    <string name="msg_unpublished">Novel unpublished</string>
+    <string name="msg_publish_success">Novel published</string>
+    <string name="msg_unpublish_success">Novel unpublished</string>
+    <string name="msg_novel_deleted">Novel deleted</string>
+    <string name="label_status_published">PUBLISHED</string>
+    <string name="label_status_draft">DRAFT</string>
+    <string name="label_published">PUBLISHED</string>
+    <string name="label_draft">DRAFT</string>
+
+    <!-- ══ STEP 9 — Shared / Profile ════════════════════════════ -->
+    <string name="label_chapter_short">Ch. %1$d</string>
+    <string name="label_reading_time">~%1$d min read · %2$s words</string>
+    <string name="label_reader">Reader</string>
+    <string name="label_author">Author</string>
+    <string name="label_bookmarks">Bookmarks</string>
+    <string name="label_novels">Novels</string>
+    <string name="label_dark_mode">Dark mode</string>
+    <string name="action_logout">Log out</string>
+    <string name="title_logout_confirm">Log out?</string>
+    <string name="msg_logout_confirm">You\'ll need to sign in again to access your account.</string>
+
+</resources>

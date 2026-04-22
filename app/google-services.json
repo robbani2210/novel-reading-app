@@ -1,0 +1,41 @@
+{
+  "_comment": "========================================================",
+  "_comment2": "PLACEHOLDER google-services.json",
+  "_comment3": "Replace this entire file with your real google-services.json",
+  "_comment4": "from Firebase Console > Project Settings > Your apps > Android",
+  "_comment5": "IMPORTANT: The package_name MUST match your applicationId",
+  "_comment6": "in app/build.gradle: com.novelapp",
+  "_comment7": "========================================================",
+  "project_info": {
+    "project_number": "123456789012",
+    "project_id": "novel-app-placeholder",
+    "storage_bucket": "novel-app-placeholder.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:123456789012:android:abcdef1234567890abcdef",
+        "android_client_info": {
+          "package_name": "com.novelapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "123456789012-placeholder.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyPlaceholderKeyReplaceWithRealFirebaseAPIKey"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

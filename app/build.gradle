@@ -1,0 +1,123 @@
+// ============================================================
+// APP-LEVEL build.gradle
+// Defines all dependencies and Android build configuration
+// ============================================================
+
+plugins {
+    id 'com.android.application'
+    // Apply Google Services plugin for Firebase integration
+    id 'com.google.gms.google-services'
+}
+
+android {
+    namespace 'com.novelapp'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.novelapp"
+        minSdk 24          // Android 7.0 Nougat
+        targetSdk 34       // Android 14
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            // Debug build configuration
+            debuggable true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // Enable ViewBinding to replace findViewById() calls
+    buildFeatures {
+        viewBinding true
+    }
+
+    // Packaging options to avoid duplicate META-INF files
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES']
+        }
+    }
+}
+
+dependencies {
+
+    // ── AndroidX Core ────────────────────────────────────────
+    implementation 'androidx.core:core:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.activity:activity:1.8.2'
+    implementation 'androidx.fragment:fragment:1.6.2'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+    // ── Material Design 3 ────────────────────────────────────
+    // Provides MaterialCardView, MaterialButton, TextInputLayout,
+    // BottomNavigationView, and DayNight theme support
+    implementation 'com.google.android.material:material:1.11.0'
+
+    // ── Navigation Component ─────────────────────────────────
+    // Handles fragment navigation with BottomNavigationView
+    implementation 'androidx.navigation:navigation-fragment:2.7.7'
+    implementation 'androidx.navigation:navigation-ui:2.7.7'
+
+    // ── ViewModel & LiveData (MVVM Architecture) ─────────────
+    def lifecycle_version = "2.7.0"
+    implementation "androidx.lifecycle:lifecycle-viewmodel:$lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-livedata:$lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-runtime:$lifecycle_version"
+
+    // ── Room Database (Local Bookmarks Storage) ───────────────
+    def room_version = "2.6.1"
+    implementation "androidx.room:room-runtime:$room_version"
+    annotationProcessor "androidx.room:room-compiler:$room_version"
+    // Optional: Room with LiveData support
+    implementation "androidx.room:room-ktx:$room_version"
+
+    // ── Firebase (BOM manages all Firebase library versions) ──
+    implementation platform('com.google.firebase:firebase-bom:32.7.4')
+    // Firebase Authentication (Email/Password login)
+    implementation 'com.google.firebase:firebase-auth'
+    // Firestore (Cloud database for novels/chapters)
+    implementation 'com.google.firebase:firebase-firestore'
+    // Firebase Storage (Novel cover images & content)
+    implementation 'com.google.firebase:firebase-storage'
+
+    // ── RecyclerView ─────────────────────────────────────────
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+
+    // ── ViewPager2 (Paginated reading screen) ────────────────
+    implementation 'androidx.viewpager2:viewpager2:1.0.0'
+
+    // ── Glide (Image loading for novel covers) ───────────────
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
+
+    // ── Shimmer (Skeleton loading animation) ─────────────────
+    implementation 'com.facebook.shimmer:shimmer:0.5.0'
+
+    // ── CircleImageView (Profile picture display) ────────────
+    implementation 'de.hdodenhof:circleimageview:3.1.0'
+
+    // ── SwipeRefreshLayout (Pull-to-refresh) ─────────────────
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+
+    // ── Downloadable Fonts ───────────────────────────────────
+    // Lora serif font for reading screen
+    implementation 'androidx.core:core:1.12.0'
+
+    // ── Testing ───────────────────────────────────────────────
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+}

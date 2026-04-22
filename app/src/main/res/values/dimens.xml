@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    dimens.xml — Spacing / sizing scale used across all layouts.
+    Uses an 8pt grid (4/8/16/24/32/48) for consistent visual rhythm.
+-->
+<resources>
+
+    <!-- ══ Spacing scale (8pt grid) ═════════════════════════════ -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    <dimen name="spacing_xxl">48dp</dimen>
+
+    <!-- ══ Corner radius ═══════════════════════════════════════ -->
+    <dimen name="corner_xs">4dp</dimen>
+    <dimen name="corner_sm">8dp</dimen>
+    <dimen name="corner_md">12dp</dimen>
+    <dimen name="corner_lg">16dp</dimen>
+    <dimen name="corner_xl">24dp</dimen>
+    <!-- Pill shape — used by circular avatars and fully-rounded badges -->
+    <dimen name="corner_full">100dp</dimen>
+
+    <!-- ══ Component sizes ════════════════════════════════════ -->
+    <dimen name="button_height">56dp</dimen>
+    <dimen name="fab_margin">16dp</dimen>
+    <dimen name="card_margin_h">12dp</dimen>
+    <dimen name="card_margin_v">6dp</dimen>
+
+    <dimen name="novel_cover_height">160dp</dimen>
+    <dimen name="novel_cover_width_detail">120dp</dimen>
+    <dimen name="novel_cover_height_detail">170dp</dimen>
+
+    <dimen name="author_cover_width">75dp</dimen>
+    <dimen name="author_cover_height">105dp</dimen>
+
+    <dimen name="avatar_size">72dp</dimen>
+    <dimen name="avatar_letter_size">32sp</dimen>
+
+    <dimen name="chapter_arrow_size">24dp</dimen>
+    <dimen name="toolbar_elevation">0dp</dimen>
+
+    <!-- ══ Text sizes (kept for legacy layouts — prefer textAppearance attrs) -->
+    <dimen name="text_xs">11sp</dimen>
+    <dimen name="text_sm">12sp</dimen>
+    <dimen name="text_md">14sp</dimen>
+    <dimen name="text_lg">16sp</dimen>
+    <dimen name="text_xl">18sp</dimen>
+    <dimen name="text_xxl">24sp</dimen>
+
+</resources>

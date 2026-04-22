@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    colors.xml — Raw color palette. Themes reference these via @color/*.
+    Never reference these directly from layouts — always use ?attr/color* so
+    Dark Mode can automatically swap them.
+-->
+<resources>
+
+    <!-- ══ Primary palette: Deep Navy + Gold ════════════════════ -->
+    <color name="navy_900">#0D0D1A</color>
+    <color name="navy_800">#1B1B2F</color>
+    <color name="navy_700">#252540</color>
+    <color name="navy_600">#2E2E52</color>
+
+    <color name="gold_500">#C9A84C</color>
+    <color name="gold_400">#D4B96A</color>
+    <color name="gold_300">#E0CE96</color>
+    <color name="gold_100">#F5EDD6</color>
+
+    <!-- ══ Surface / neutral ═══════════════════════════════════ -->
+    <color name="white">#FFFFFF</color>
+    <color name="grey_50">#FAFAFA</color>
+    <color name="grey_100">#F5F5F5</color>
+    <color name="grey_200">#EEEEEE</color>
+    <color name="grey_400">#BDBDBD</color>
+    <color name="grey_600">#757575</color>
+    <color name="grey_900">#212121</color>
+    <color name="black">#000000</color>
+
+    <!-- ══ Sepia reading theme ════════════════════════════════ -->
+    <color name="sepia_bg">#F5E6C8</color>
+    <color name="sepia_text">#4A3728</color>
+    <color name="sepia_surface">#EDD9A3</color>
+
+    <!-- ══ Status colors ═════════════════════════════════════ -->
+    <color name="status_published">#2E7D32</color>
+    <color name="status_draft">#757575</color>
+    <color name="error_red">#B00020</color>
+    <color name="error_red_dark">#CF6679</color>
+    <color name="success_green">#1B5E20</color>
+
+</resources>

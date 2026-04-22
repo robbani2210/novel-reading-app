@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    fragment_home.xml — Reader's home screen layout.
+    Structure:
+      SwipeRefreshLayout
+      └── NestedScrollView
+          └── LinearLayout (vertical)
+              ├── ShimmerFrameLayout  (visible while loading)
+              ├── LinearLayout#contentLayout (visible when loaded)
+              │   ├── "Featured" label
+              │   ├── RecyclerView#rvFeatured  (horizontal)
+              │   ├── "All Novels" label
+              │   └── RecyclerView#rvAllNovels (grid 2-col)
+              └── TextView#tvEmptyState (hidden by default)
+-->
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/swipeRefreshLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ── Shimmer Loading Skeleton ─────────────────── -->
+            <!--
+                Shown while Firestore is loading (isLoading == true).
+                Contains 6 fake placeholder cards in a 2-column arrangement.
+                Java: binding.shimmerLayout.startShimmer() / stopShimmer()
+            -->
+            <com.facebook.shimmer.ShimmerFrameLayout
+                android:id="@+id/shimmerLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                android:visibility="visible"
+                app:shimmer_duration="1000">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Fake "Featured" label placeholder -->
+                    <View
+                        android:layout_width="120dp"
+                        android:layout_height="20dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="@color/shimmer_placeholder" />
+
+                    <!-- Fake horizontal card (featured) -->
+                    <View
+                        android:layout_width="160dp"
+                        android:layout_height="220dp"
+                        android:layout_marginBottom="20dp"
+                        android:background="@color/shimmer_placeholder" />
+
+                    <!-- Fake "All Novels" label placeholder -->
+                    <View
+                        android:layout_width="100dp"
+                        android:layout_height="20dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="@color/shimmer_placeholder" />
+
+                    <!-- Fake grid row 1 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="12dp">
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="180dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            android:background="@color/shimmer_placeholder" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="180dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:background="@color/shimmer_placeholder" />
+
+                    </LinearLayout>
+
+                    <!-- Fake grid row 2 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="180dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            android:background="@color/shimmer_placeholder" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="180dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:background="@color/shimmer_placeholder" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.facebook.shimmer.ShimmerFrameLayout>
+
+            <!-- ── Content (visible when loaded) ─────────────── -->
+            <LinearLayout
+                android:id="@+id/contentLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- "Featured" section label  [string key: label_featured] -->
+                <TextView
+                    android:id="@+id/tvFeaturedLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="serif"
+                    android:text="@string/label_featured"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <!-- Featured novels horizontal carousel -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvFeatured"
+                    android:layout_width="match_parent"
+                    android:layout_height="240dp"
+                    android:layout_marginBottom="8dp"
+                    android:clipToPadding="false"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:scrollbars="none" />
+
+                <!-- "All Novels" section label  [string key: label_all_novels] -->
+                <TextView
+                    android:id="@+id/tvAllNovelsLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="serif"
+                    android:text="@string/label_all_novels"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <!-- All novels 2-column grid -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvAllNovels"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:scrollbars="none" />
+
+            </LinearLayout>
+
+            <!-- ── Empty State ─────────────────────────────────── -->
+            <!-- [string key: empty_no_novels] -->
+            <TextView
+                android:id="@+id/tvEmptyState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="80dp"
+                android:gravity="center"
+                android:padding="32dp"
+                android:text="@string/empty_no_novels"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

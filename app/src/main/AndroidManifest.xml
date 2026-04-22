@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AndroidManifest.xml
+    Declares all activities, permissions, and app metadata.
+    Package: com.novelapp
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ── Permissions ─────────────────────────────────────── -->
+
+    <!-- Required for Firebase operations and image loading via Glide -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Required for reading images from gallery (API <= 32) -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <!-- Required for reading images from gallery (API 33+) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <!-- ── Application ─────────────────────────────────────── -->
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NovelApp"
+        android:usesCleartextTraffic="false">
+
+        <!--
+            MainActivity — App entry point.
+            Checks Firebase auth state and routes to:
+            - LoginActivity (if not logged in)
+            - ReaderHostActivity or AuthorHostActivity (if logged in)
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ── Authentication Activities ──────────────────── -->
+
+        <!-- Login screen (Email/Password Firebase Auth) -->
+        <activity
+            android:name=".auth.LoginActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Registration screen with role selection (Reader/Author) -->
+        <activity
+            android:name=".auth.RegisterActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ── Host Activities (BottomNavigationView) ──────── -->
+
+        <!--
+            ReaderHostActivity — Hosts Reader's BottomNav:
+            Home | Browse | Bookmarks | Profile
+        -->
+        <activity
+            android:name=".ReaderHostActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!--
+            AuthorHostActivity — Hosts Author's BottomNav:
+            Dashboard | Upload | Profile
+        -->
+        <activity
+            android:name=".AuthorHostActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- ── Reader Activities ────────────────────────────── -->
+
+        <!--
+            NovelDetailActivity — Shows novel cover, synopsis,
+            author name, and chapter list.
+            Receives: EXTRA_NOVEL_ID (String)
+        -->
+        <activity
+            android:name=".reader.NovelDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:parentActivityName=".ReaderHostActivity" />
+
+        <!--
+            ReadingActivity — Full-screen reading experience.
+            ViewPager2 paginated chapters, font size & theme settings.
+            Receives: EXTRA_NOVEL_ID, EXTRA_CHAPTER_ID (String)
+        -->
+        <activity
+            android:name=".reader.ReadingActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustNothing" />
+
+        <!-- ── Author Activities ────────────────────────────── -->
+
+        <!--
+            UploadNovelActivity — Form to create a new novel:
+            title, synopsis, genre picker, cover image upload.
+        -->
+        <activity
+            android:name=".author.UploadNovelActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!--
+            ChapterEditorActivity — Add/edit/delete novel chapters.
+            Receives: EXTRA_NOVEL_ID (String), EXTRA_CHAPTER_ID (optional)
+        -->
+        <activity
+            android:name=".author.ChapterEditorActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+    </application>
+
+</manifest>
